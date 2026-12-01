@@ -6,12 +6,14 @@ sidebar: notes
 
 # Introduction
 
-So far, we have used Riemann sums to estimate definite integrals, and the area under a graph to compute them exactly when the region has a simple shape. In this section, we answer two questions:
+So far, we have been able to evaluate definite integrals of a function $f(x)$ in two ways:
 
-1. **What does a definite integral mean?** When the integrand is the rate of change of some quantity, what does the definite integral tell us about that quantity, and in what units?
-2. **How can we compute a definite integral exactly** when the region under the graph is *not* a simple shape? Riemann sums only give us estimates, and their limits are hard to calculate directly. Is there a shortcut?
+ - Geometrically - When the region between the graph of $f(x)$ and the $x$-axis is made up of simple shapes, we can compute the signed area of this region.
+ - Numerically - By its definition, we can estimate the value of the definite integral using Riemann sums. 
+ 
+In this section, we will see that there is sometimes an analytical shortcut for computing the value of a definite integral. This shortcut also gives a way of providing a practical interpretation for the value of a definite integral when $f(x)$ is the rate of change of some quantity.
 
-The answer to both questions comes from a connection between definite integrals and derivatives that we have already seen hints of: the signed area under a velocity graph gives the displacement, which is the change in position. This connection is called the **Fundamental Theorem of Calculus**.
+The shortcut comes from a connection between definite integrals and derivatives that we have already seen hints of. This connection is called the **Fundamental Theorem of Calculus**.
 
 :::{.callout-tip collapse="true"}
 ## Units of a Definite Integral (click to expand)
@@ -35,8 +37,8 @@ a. True or False: The hiker is always gaining elevation.
 b. Draw a graph of $v(t)$ on the interval $0\leq t\leq 20$. Thinking geometrically, use the graph to calculate $\displaystyle\int_0^{20}v(t)\,dt$. *(Hint: Be careful with any part of the region that lies below the $t$-axis.)*
 c. Let $h(t)$ be the hiker's elevation (in feet) $t$ minutes after the start of the hike.
     i. What is $h'(t)$? What is $h(0)$?
-    ii. Use these two facts to guess a formula for $h(t)$. *(Hint: What function has derivative $18$? What function has derivative $t$? Then, how can you make sure $h(0)$ is correct?)*
-    iii. Check your guess by taking its derivative and evaluating it at $t=0$.
+    ii. Use these two facts to guess a formula for $h(t)$. 
+    iii. Check your guess by making sure it has the right initial value and the right derivative.
 d. Use your formula for $h(t)$ to calculate the hiker's change in elevation during the first 20 minutes, $h(20)-h(0)$. Compare your answer to part (b). Explain why these two values *must* be the same.
 e. Write a sentence explaining the meaning of the value you found in parts (b) and (d) in the context of the problem.
 f. Determine the maximum elevation the hiker reaches during the first 20 minutes of the hike.
@@ -133,7 +135,7 @@ d. $\displaystyle\frac{1}{9-4}\int_4^9 p'(t)\,dt=-0.5$, where $p'(t)$ is the rat
 
 Below is the graph of the rate $r$ (in arrivals per hour) at which patrons arrive at the theater in order to get rush seats for the evening performance.
 
-![](math222_0503_fig1.png){fig-align="center" width="70%"}
+![](images/math222_0503_fig1.png){fig-align="center" width="70%"}
 
 The first people arrive at 8 am and the ticket windows open at 9 am. Suppose that once the windows open, people can be served at an (average) rate of 200 per hour.
 
