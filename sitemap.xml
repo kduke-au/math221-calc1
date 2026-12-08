@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://kduke-au.github.io/math221-calc1/notes/unit5_index.html</loc>
-    <lastmod>2026-11-20T10:49:25.378Z</lastmod>
+    <loc>https://kduke-au.github.io/math221-calc1/notes/unit6_index.html</loc>
+    <lastmod>2026-12-08T13:30:38.405Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kduke-au.github.io/math221-calc1/notes/unit5_4.html</loc>
+    <lastmod>2026-12-04T11:20:41.565Z</lastmod>
   </url>
   <url>
     <loc>https://kduke-au.github.io/math221-calc1/notes/unit5_2.html</loc>
@@ -151,5 +155,9 @@
   <url>
     <loc>https://kduke-au.github.io/math221-calc1/notes/unit5_3.html</loc>
     <lastmod>2026-12-01T12:34:58.838Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kduke-au.github.io/math221-calc1/notes/unit5_index.html</loc>
+    <lastmod>2026-11-20T10:49:25.378Z</lastmod>
   </url>
 </urlset>
