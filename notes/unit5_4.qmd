@@ -1,0 +1,174 @@
+---
+title: "Properties of the Definite Integral"
+subtitle: "Read Section 5.4"
+sidebar: notes
+---
+
+# Introduction
+
+Just as we developed rules for derivatives so we wouldn't have to go back to the limit definition every time, we can develop rules for definite integrals. In this section, we look at some basic rules for working with definite integrals, and some new uses for them: finding the **area between two curves**, and computing the **average value** of a function. Each rule follows from thinking about the definite integral as a limit of Riemann sums, or as signed area.
+
+# Discussion Problems
+
+## Problem 1 - Area Between Two Curves
+
+Let $f(x)=3-|x-1|$ and $g(x)=2|x-1|$. Sketch a graph which shows $f(x)$ and $g(x)$ on the interval $0\leq x\leq 2$.
+
+a. How does the integral $\displaystyle\int_0^2 \big(f(x)-g(x)\big)\,dx$ relate to your graph?
+b. Use your graph to compute this integral.
+
+:::{.callout-tip collapse="true"}
+## Summary: Area Between Curves (click to expand)
+
+If $g(x)\le f(x)$ for $a\le x\le b$, then the area of the region between the graphs of $f$ and $g$ is
+$$
+\text{Area} = \int_a^b \big(f(x)-g(x)\big)\,dx.
+$$
+
+**Why it works:** Think of a Riemann sum. Each rectangle has width $\Delta x$ and height $f(x_k^*)-g(x_k^*)$, the distance from the lower graph up to the upper graph. Adding up these rectangles and letting their widths shrink to $0$ gives the area between the curves.
+
+**Note:** The formula always subtracts *top minus bottom*. This works even if part of the region is below the $x$-axis. If the two graphs cross, split the interval at the crossing points, so that on each piece you know which graph is on top.
+:::
+
+## Problem 2 - Using Known Values
+
+Let $f(x)=x\sin(x^2)$. Graph this function in [Desmos](https://www.desmos.com/calculator). Given that
+$$
+\int_0^1 f(x)\,dx\approx 0.2298 \qquad\text{and}\qquad \int_0^{1.5}f(x)\,dx\approx 0.8141,
+$$
+evaluate the following definite integrals:
+
+:::: {layout-ncol=2}
+::: {}
+a. $\displaystyle\int_1^{1.5}f(x)\,dx$
+b. $\displaystyle\int_{-2}^{2}f(x)\,dx$
+:::
+::: {}
+c. $\displaystyle\int_{-1.5}^1 f(x)\,dx$
+d. $\displaystyle\int_0^{-1} f(x)\,dx$
+:::
+::::
+
+:::{.callout-tip collapse="true"}
+## Summary: Rules for the Limits of Integration (click to expand)
+
+Suppose $f$ is integrable on an interval containing $a$, $b$, and $c$.
+
+**Partitioning.** We can split an integral into pieces at any point $c$:
+$$
+\int_a^c f(x)\,dx = \int_a^b f(x)\,dx + \int_b^c f(x)\,dx.
+$$
+On the graph, the signed area from $a$ to $c$ is the signed area from $a$ to $b$ plus the signed area from $b$ to $c$.
+
+**Reversing the order.** Switching the limits of integration changes the sign:
+$$
+\int_b^a f(x)\,dx = -\int_a^b f(x)\,dx.
+$$
+In a Riemann sum going from $b$ "back" to $a$, every width $\Delta x_k$ is negative.
+
+**An interval of width zero.** There is no area over a single point:
+$$
+\int_a^a f(x)\,dx = 0.
+$$
+
+**Symmetry.**
+
+- If $f$ is **even** ($f(-x)=f(x)$, so the graph is symmetric about the $y$-axis), then $\displaystyle\int_{-a}^{a} f(x)\,dx = 2\int_0^a f(x)\,dx$.
+- If $f$ is **odd** ($f(-x)=-f(x)$, so the graph is symmetric about the origin), then $\displaystyle\int_{-a}^{a} f(x)\,dx = 0$.
+
+In both cases, the region to the left of the $y$-axis is a reflection of the region to the right. For an odd function, the reflected region lands on the opposite side of the $x$-axis, so the two signed areas cancel.
+:::
+
+## Problem 3 - Working Backwards
+
+Suppose that $\displaystyle\int_{2}^5 \big(2f(x) + 3\big)\, dx = 17$. Find $\displaystyle\int_2^5 f(x)\,dx$.
+
+:::{.callout-tip collapse="true"}
+## Summary: Linearity and Constants (click to expand)
+
+Suppose $f$ and $g$ are integrable on $[a,b]$, and $c$ is a constant.
+
+**Sum and difference rule.**
+$$
+\int_a^b \big(f(x)\pm g(x)\big)\,dx = \int_a^b f(x)\,dx \pm \int_a^b g(x)\,dx.
+$$
+
+**Constant multiple rule.**
+$$
+\int_a^b c\,f(x)\,dx = c\int_a^b f(x)\,dx.
+$$
+
+**Constant rule.** The region under a constant function is a rectangle of height $c$ and width $b-a$:
+$$
+\int_a^b c\,dx = c\,(b-a).
+$$
+
+**Why the first two work:** each Riemann sum for $f\pm g$ is the sum (or difference) of a Riemann sum for $f$ and a Riemann sum for $g$, and each Riemann sum for $c\,f$ is $c$ times a Riemann sum for $f$. These relationships carry over to the limits.
+
+**Note:** There is *no* similar rule for products or quotients. In general,
+$$
+\int_a^b f(x)\,g(x)\,dx \ne \left(\int_a^b f(x)\,dx\right)\left(\int_a^b g(x)\,dx\right).
+$$
+:::
+
+## Problem 4 - Bounds and Average Value
+
+The graph of $f(x)=\sqrt{1+x^3}$ on the interval $0\leq x\leq 2$ is shown below. Use the graph to help you answer the following questions.
+
+```{ojs}
+//| echo: false
+sqrtCurve = d3.range(0, 2.0001, 0.01).map((x) => ({x, y: Math.sqrt(1 + x ** 3)}))
+```
+
+::: {style="display:flex; justify-content:center;"}
+
+```{ojs}
+//| echo: false
+Plot.plot({
+  width: 420,
+  height: 360,
+  style: {background: "transparent"},
+  x: {domain: [0, 2], ticks: d3.range(0, 2.01, 0.5), label: "x", grid: true},
+  y: {domain: [0, 3.2], ticks: d3.range(0, 3.01, 0.5), label: "f(x) = √(1 + x³)", grid: true},
+  marks: [
+    Plot.ruleY([0], {stroke: "var(--bs-body-color)"}),
+    Plot.line(sqrtCurve, {x: "x", y: "y", stroke: "var(--bs-body-color)", strokeWidth: 2})
+  ]
+})
+```
+
+:::
+
+a. Show that $\displaystyle 2\leq \int_0^2\sqrt{1+x^3}\,dx\leq 6$.
+b. Write a formula for computing the average value of $f(x)=\sqrt{1+x^3}$ on the interval $0\leq x\leq 2$.
+c. Is the average value greater or less than 2? Explain your reasoning.
+d. Is the average value greater or less than 1.5? Explain your reasoning.
+e. Use [Desmos](https://www.desmos.com/calculator) to compute a more precise numerical estimate for the average value.
+
+:::{.callout-tip collapse="true"}
+## Summary: Bounding Integrals and Average Value (click to expand)
+
+**Bounding an integral.** If $m\le f(x)\le M$ for $a\le x\le b$, then
+$$
+m\,(b-a) \le \int_a^b f(x)\,dx \le M\,(b-a).
+$$
+On the graph, the region under $f$ fits between a short rectangle of height $m$ and a tall rectangle of height $M$, both with width $b-a$.
+
+More generally, if $g(x)\le f(x)$ for $a\le x\le b$, then
+$$
+\int_a^b g(x)\,dx \le \int_a^b f(x)\,dx.
+$$
+
+**Average value.** The average value of $f$ on $[a,b]$ is
+$$
+\text{Average value of } f \text{ on } [a,b] = \frac{1}{b-a}\int_a^b f(x)\,dx.
+$$
+
+**Why it works:** If we sample $f$ at $N$ equally spaced points $x_1^*, \ldots, x_N^*$, the average of these values is
+$$
+\frac{f(x_1^*)+\cdots+f(x_N^*)}{N} = \frac{1}{b-a}\sum_{k=1}^{N} f(x_k^*)\,\frac{b-a}{N} = \frac{1}{b-a}\sum_{k=1}^{N} f(x_k^*)\,\Delta x.
+$$
+That is $\dfrac{1}{b-a}$ times a Riemann sum. As $N\to\infty$, this becomes $\dfrac{1}{b-a}\displaystyle\int_a^b f(x)\,dx$.
+
+**On the graph:** The average value is the height of the rectangle with width $b-a$ that has the *same area* as the region under the graph of $f$.
+:::

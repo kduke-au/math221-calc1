@@ -1,0 +1,165 @@
+---
+title: "Antiderivatives"
+subtitle: "Unit 6 Overview (Read Section 6.2)"
+sidebar: notes
+---
+
+# Introduction
+
+Suppose we know the derivative $f'(x)$ of some function. Throughout the course, we have seen many useful ways that $f'(x)$ provides information about $f(x)$. We can use it to:
+
+- figure out where $f$ is **increasing** or **decreasing**,
+- figure out where $f$ is **concave up** or **concave down**,
+- try to find the **local and global extrema** of $f$ on an interval, and
+- by the Fundamental Theorem of Calculus, find how much $f$ **changes** between $x=a$ and $x=b$, since $\displaystyle f(b)-f(a)=\int_a^b f'(x)\,dx$.
+
+In this unit, we ask a bigger question:
+
+> If we know $f'(x)$, can we use it to figure out a *formula* for $f(x)$?
+
+This is the derivative process run in reverse, and it is called **antidifferentiation**. In some cases, we can guess an antiderivative by thinking backwards through the derivative rules we already know. That is where we start.
+
+:::{.callout-note}
+## Definition: Antiderivatives
+A function $F(x)$ is an **antiderivative** of $f(x)$ on the interval $a\le x\le b$ if
+$$
+F'(x)=f(x) \qquad\text{for all } x \text{ in this interval.}
+$$
+
+If $F$ is one antiderivative of $f$ on an interval, then every antiderivative of $f$ on that interval has the form $F(x)+C$ for some constant $C$. (The derivative of a constant is $0$, so adding a constant doesn't change the derivative.)
+
+The **general antiderivative**, or **indefinite integral**, of $f$ is written
+$$
+\int f(x)\,dx = F(x)+C.
+$$
+It tells us the *form* that every antiderivative of $f$ takes. We can then use it in any problem that requires an antiderivative of $f$, like computing a definite integral.
+Be careful to distinguish the two kinds of integrals:
+
+- A **definite integral** $\displaystyle\int_a^b f(x)\,dx$ has limits of integration, and is a *number*.
+- An **indefinite integral** $\displaystyle\int f(x)\,dx$ has no limits of integration, and is a *family of functions*.
+:::
+
+# Discussion Problems
+
+## Problem 1 - Guessing Antiderivatives
+
+Evaluate the following:
+
+:::: {layout-ncol=2}
+::: {}
+a. $\displaystyle\int 5w^{9}\,dw$
+b. $\displaystyle\int_0^4 \left(\sqrt{x}+2\right)dx$
+:::
+::: {}
+c. $\displaystyle\int \left(2^z+\frac{1}{z}\right)dz$
+d. $\displaystyle\int_0^{\pi} 4\cos(2t)\,dt$
+:::
+::::
+
+:::{.callout-tip collapse="true"}
+## Summary: Basic Antiderivatives (click to expand)
+
+Each rule below comes from reading a derivative rule backwards. You can always check an antiderivative by taking its derivative.
+
+| Function $f(x)$ | Antiderivative $\displaystyle\int f(x)\,dx$ |
+|:---:|:---:|
+| $k$ (a constant) | $kx + C$ |
+| $x^n$, with $n\ne -1$ | $\dfrac{x^{n+1}}{n+1} + C$ |
+| $\dfrac{1}{x}$ | $\ln\lvert x\rvert + C$ |
+| $e^x$ | $e^x + C$ |
+| $a^x$, with $a>0$, $a\ne1$ | $\dfrac{a^x}{\ln a} + C$ |
+| $\cos x$ | $\sin x + C$ |
+| $\sin x$ | $-\cos x + C$ |
+
+**Sums and constant multiples.** Just like derivatives,
+$$
+\int \big(f(x)\pm g(x)\big)\,dx = \int f(x)\,dx \pm \int g(x)\,dx \qquad\text{and}\qquad \int k\,f(x)\,dx = k\int f(x)\,dx.
+$$
+
+**Inside functions of the form $kx$.** Because of the chain rule, $\dfrac{d}{dx}\big[\sin(kx)\big] = k\cos(kx)$. So to undo it, divide by $k$:
+$$
+\int \cos(kx)\,dx = \frac{1}{k}\sin(kx) + C, \qquad \int \sin(kx)\,dx = -\frac{1}{k}\cos(kx) + C, \qquad \int e^{kx}\,dx = \frac{1}{k}e^{kx} + C.
+$$
+
+**Definite integrals.** To evaluate $\displaystyle\int_a^b f(x)\,dx$, find any antiderivative $F$ and use the Fundamental Theorem: $\displaystyle\int_a^b f(x)\,dx = F(b)-F(a)$. You don't need the $+C$ here, because it cancels when you subtract.
+:::
+
+## Problem 2 - Area of a Region
+
+Find the area of the shaded region shown in the graph below.
+
+![](images/Graph6.2.png){fig-align="center" width="60%"}
+
+:::{.callout-tip collapse="true"}
+## Summary: Areas Using Antiderivatives (click to expand)
+
+To find the area of a region using the Fundamental Theorem:
+
+1. **Find the boundaries.** Identify the curves on the top and bottom of the region, and the $x$-values where the region starts and ends. These are often the points where two curves intersect, found by setting the formulas equal to each other.
+2. **Set up the integral.** Write the area as $\displaystyle\int_a^b \big(\text{top} - \text{bottom}\big)\,dx$. If the top and bottom curves switch, split the region into pieces.
+3. **Antidifferentiate and evaluate.** Find an antiderivative $F$ of the integrand and compute $F(b)-F(a)$.
+4. **Check.** An area must be positive. Compare your answer to a rectangle or triangle drawn on the graph to make sure it is reasonable.
+:::
+
+## Problem 3 - Population Growth in Squareville
+
+Let $p(t)$ be the rate of change of the population of Squareville, measured in thousands of people per year, $t$ years since the beginning of 2015.
+
+Suppose that $p(t)$ is a function of the form $p(t)=at^{1.5}+b$. Find the values of $a$ and $b$ if:
+
+- At the beginning of 2015, the population of Squareville was increasing at a rate of 2000 people per year.
+- From the beginning of 2015 to the beginning of 2019, the population of Squareville increased at an average rate of 400 people per year.
+
+:::{.callout-tip collapse="true"}
+## Summary: Translating Information into Equations (click to expand)
+
+Problems like this one give you information in words, and you have to decide which mathematical statement each sentence describes.
+
+- A statement about how fast something is changing **at one instant** is a statement about the value of the rate, like $p(0)$.
+- A statement about the **total change** over an interval is a definite integral of the rate, like $\displaystyle\int_0^4 p(t)\,dt$.
+- A statement about the **average rate of change** over an interval is the average value of the rate, $\displaystyle\frac{1}{b-a}\int_a^b p(t)\,dt$.
+
+Watch the units! Here $p(t)$ is measured in *thousands* of people per year, but the information is given in people per year.
+
+Each piece of information gives an equation. With two unknowns ($a$ and $b$), you need two equations.
+:::
+
+## Problem 4 - An Introduction to Differential Equations
+
+The idea of reconstructing a function $f(x)$ from information about its derivative $f'(x)$ is generalized in the study of **differential equations**. A differential equation is an equation (or system of equations) that gives conditions the derivatives of your function must satisfy. To *solve* a differential equation, you have to find a function that meets all of the conditions.
+
+For example, suppose an object is released from an initial height $h_0$ above the ground with an initial velocity $v_0$. Suppose that the object falls with a constant acceleration, so its height $h(t)$ above the ground $t$ seconds after it is released satisfies
+$$
+h''(t) = -a,
+$$
+where $a>0$ is a constant.
+
+a. In terms of $h(t)$, what conditions do the initial height $h_0$ and initial velocity $v_0$ describe? Write all of the conditions that the function $h(t)$ must satisfy.
+b. Let $v(t)=h'(t)$ be the object's velocity. What is $v'(t)$? Find all possible formulas for $v(t)$, and then use the initial velocity to find the one that is correct.
+c. Use your formula for $v(t)$ to find a formula for $h(t)$. Use the initial height to find the value of any constant.
+d. Check that your formula for $h(t)$ satisfies *all* of the conditions you listed in part (a).
+e. Near the surface of the Earth, objects fall with a constant acceleration of about 32 ft/sec$^2$ (ignoring air resistance). If a ball is dropped (so $v_0=0$) from a height of 100 feet, how long does it take to hit the ground?
+
+:::{.callout-tip collapse="true"}
+## Summary: Differential Equations and Initial Conditions (click to expand)
+
+A **differential equation** is an equation involving an unknown function and one or more of its derivatives. A **solution** is a function that makes the equation true.
+
+**General vs. particular solutions.** Every time we antidifferentiate, we pick up a constant. So a differential equation usually has a whole *family* of solutions, called the **general solution**. In Problem 4, antidifferentiating twice gives two constants.
+
+**Initial conditions.** To pick out one solution from the family, we need extra information, usually the value of the function (and sometimes its derivatives) at one starting time, like $h(0)=h_0$ and $h'(0)=v_0$. The solution that meets these conditions is called the **particular solution**.
+
+**A good habit:** Always check your answer by plugging it back into the differential equation and the initial conditions.
+:::
+
+# Looking Ahead
+
+Problems 1–4 all rely on being able to guess a formula for an antiderivative. For many functions, though, this is difficult or impossible. Here is where the rest of the unit goes:
+
+| Question | What we'll study |
+|:---|:---|
+| If we know $f'$, can we guess a formula for $f$? | Finding antiderivatives analytically (this page) |
+| If we know $f'$ but can't find a nice formula for $f$, what can we still say about $f$? | Using $f'$ and the Fundamental Theorem to sketch an accurate graph of $f$ |
+| Does every function even *have* an antiderivative? | The Second Fundamental Theorem of Calculus |
+
+Throughout the unit, keep asking yourself: *What information about $f$ does $f'$ give me, and what extra information do I need to pin $f$ down completely?*

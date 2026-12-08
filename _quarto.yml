@@ -97,9 +97,13 @@ website:
             - text: "Definition of the Definite Integral"
               href: notes/unit5_2.qmd
             - text: "FTC - Part I"
-              href: notes/unit5_3.qmd  
+              href: notes/unit5_3.qmd
+            - text: "Rules and Uses for Integrals"
+              href: notes/unit5_4.qmd    
         - section: "Unit 6: Antiderivatives"
           contents:
+            - text: "Introduction"
+              href: notes/unit6_index.qmd    
             # - text: "Overview"
             #   href: notes/unit6/index.qmd
 
